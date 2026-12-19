@@ -1,10 +1,11 @@
 import React from 'react';
-import { Menu, Moon, RefreshCw, Sun } from 'lucide-react';
-import { ActiveUser, DEMO_USERS } from '../../types';
+import { Menu, Moon, RefreshCw, Sun, UserRound } from 'lucide-react';
+import { ActiveUser, DEMO_USERS, LoginIdentity } from '../../types';
 
 export const Topbar: React.FC<{
   title: string;
   user: ActiveUser;
+  identity: LoginIdentity;
   darkMode: boolean;
   loading: boolean;
   onOpenMobile: () => void;
@@ -14,6 +15,7 @@ export const Topbar: React.FC<{
 }> = ({
   title,
   user,
+  identity,
   darkMode,
   loading,
   onOpenMobile,
@@ -47,6 +49,20 @@ export const Topbar: React.FC<{
             </option>
           ))}
         </select>
+      </div>
+      <div
+        className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 min-w-0 max-w-[190px] sm:max-w-[250px]"
+        title={[identity.name, identity.email].filter(Boolean).join(' • ') || 'Databricks Apps identity unavailable'}
+      >
+        <UserRound className="w-4 h-4 text-slate-500 shrink-0" />
+        <div className="min-w-0 leading-tight">
+          <div className="text-xs font-semibold text-slate-800 truncate">
+            {identity.name || (identity.email ? 'Databricks account' : 'Identity unavailable')}
+          </div>
+          <div className="text-[11px] text-slate-500 truncate">
+            {identity.email || 'Databricks Apps sign-in required'}
+          </div>
+        </div>
       </div>
       <button
         onClick={onToggleTheme}

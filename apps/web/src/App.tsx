@@ -11,6 +11,7 @@ import {
   ContractRef,
   DEMO_USERS,
   DashboardMetrics,
+  LoginIdentity,
   ObligationCase,
   OwnerRef,
 } from './types';
@@ -28,6 +29,7 @@ type Tab = 'dashboard' | 'queue' | 'intake' | 'audit' | 'detail';
 
 export default function App() {
   const [user, setUser] = useState<ActiveUser>(DEMO_USERS[0]);
+  const [loginIdentity, setLoginIdentity] = useState<LoginIdentity>({ name: null, email: null });
   const [tab, setTab] = useState<Tab>('dashboard');
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [cases, setCases] = useState<ObligationCase[]>([]);
@@ -71,6 +73,13 @@ export default function App() {
       // ignore storage errors
     }
   }, [darkMode]);
+
+  useEffect(() => {
+    api
+      .getLoginIdentity()
+      .then(setLoginIdentity)
+      .catch(() => setLoginIdentity({ name: null, email: null }));
+  }, []);
 
   const loadAll = useCallback(async () => {
     setLoading(true);
@@ -197,6 +206,7 @@ export default function App() {
         <Topbar
           title={pageTitles[tab]}
           user={user}
+          identity={loginIdentity}
           darkMode={darkMode}
           loading={loading}
           onOpenMobile={() => setMobileMenuOpen(true)}

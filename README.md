@@ -38,6 +38,19 @@ npm run dev:api
 npm run dev:web
 ```
 
+## Deploy to Databricks Apps
+
+The repository root is the Databricks App source. Build both applications locally, create the app once, sync the source and build output, then deploy:
+
+```powershell
+npm run build
+databricks apps create gridoblige
+databricks sync . "/Workspace/Users/<your-email>/gridoblige" --include "apps/backend/dist/**" --include "apps/web/dist/**"
+databricks apps deploy gridoblige --source-code-path "/Workspace/Users/<your-email>/gridoblige"
+```
+
+For later releases, rerun the build, sync, and deploy commands; skip `apps create`. Configure `DATABRICKS_HOST` and `DATABRICKS_WAREHOUSE_ID` in the Databricks App environment. Do not upload `.env` files or tokens.
+
 ---
 
 ## Effort Mix Mapping

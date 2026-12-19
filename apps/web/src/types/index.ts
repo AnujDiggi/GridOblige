@@ -8,6 +8,11 @@ export interface ActiveUser {
   description: string;
 }
 
+export interface LoginIdentity {
+  name: string | null;
+  email: string | null;
+}
+
 export const DEMO_USERS: ActiveUser[] = [
   {
     role: 'APPROVER',

@@ -22,6 +22,28 @@ export class DatabricksController {
     return this.auth.describeAuth(oboToken);
   }
 
+  @Get('me')
+  @ApiOperation({ summary: 'Get the current Databricks Apps user identity' })
+  async identity(
+    @Headers('x-forwarded-user') name?: string,
+    @Headers('x-forwarded-email') email?: string,
+    @Headers('x-forwarded-access-token') oboToken?: string,
+  ) {
+    const forwardedName = name?.trim() || null;
+    const forwardedEmail = email?.trim() || null;
+    if (forwardedName || forwardedEmail) {
+      return { name: forwardedName, email: forwardedEmail };
+    }
+
+    const connection = await this.dbx.testConnection(oboToken);
+    const currentUser =
+      'user' in connection && typeof connection.user === 'string' ? connection.user : null;
+    return {
+      name: null,
+      email: currentUser,
+    };
+  }
+
   @Get('status')
   @ApiOperation({ summary: 'Test Databricks SQL Warehouse connection (OBO / OAuth CLI / PAT)' })
   status(@Headers('x-forwarded-access-token') oboToken?: string) {

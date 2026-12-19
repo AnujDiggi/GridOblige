@@ -1,4 +1,4 @@
-import { ActiveUser, ContractRef, DashboardMetrics, ObligationCase, OwnerRef, AuditEvent } from '../types';
+import { ActiveUser, ContractRef, DashboardMetrics, ObligationCase, OwnerRef, AuditEvent, LoginIdentity } from '../types';
 
 const headersFor = (user: ActiveUser) => ({
   'Content-Type': 'application/json',
@@ -26,6 +26,9 @@ async function handleResponse<T>(res: Response): Promise<T> {
 }
 
 export const api = {
+  getLoginIdentity: () =>
+    fetch('/api/databricks/me').then((r) => handleResponse<LoginIdentity>(r)),
+
   getDashboard: (user: ActiveUser) =>
     fetch('/api/dashboard/metrics', { headers: headersFor(user) }).then((r) =>
       handleResponse<DashboardMetrics>(r),
