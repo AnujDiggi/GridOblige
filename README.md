@@ -27,7 +27,7 @@ npm run install:web
 ```bash
 npm run etl
 ```
-Pass `-- --reset` inside `apps/api` (`npx ts-node src/etl/run-etl.ts --reset`) to cleanly reset and re-seed the synthetic database.
+Pass `-- --reset` inside `apps/backend` (`npx ts-node src/etl/run-etl.ts --reset`) to cleanly reset and re-seed the synthetic database.
 
 ### 3. Start NestJS API & React UI (two terminals)
 ```bash
@@ -44,9 +44,9 @@ npm run dev:web
 
 | Pillar | Weight | Implementation |
 |---|---|---|
-| **Development** | **55%** | NestJS REST API (`apps/api/src/cases`), DTO `ValidationPipe`, `RolesGuard`, deterministic state machine (`workflow.ts`), React UI (`apps/web`), Swagger `/docs` |
-| **Data Engineering** | **15%** | Idempotent ETL pipeline (`apps/api/src/etl/etl.service.ts`) ingesting raw JSON (`bronze`), trimming/normalizing/deduplicating (`silver`), and writing KPI snapshots (`gold`) |
-| **Data Science** | **15%** | Explainable classifier & risk scorer (`apps/api/src/risk/risk.service.ts`) producing `0–100` score, risk band (`LOW/MEDIUM/HIGH/CRITICAL`), and per-signal breakdown |
+| **Development** | **55%** | NestJS REST API (`apps/backend/src/cases`), DTO `ValidationPipe`, `RolesGuard`, deterministic state machine (`workflow.ts`), React UI (`apps/web`), Swagger `/docs` |
+| **Data Engineering** | **15%** | Idempotent ETL pipeline (`apps/backend/src/etl/etl.service.ts`) ingesting raw JSON (`bronze`), trimming/normalizing/deduplicating (`silver`), and writing KPI snapshots (`gold`) |
+| **Data Science** | **15%** | Explainable classifier & risk scorer (`apps/backend/src/risk/risk.service.ts`) producing `0–100` score, risk band (`LOW/MEDIUM/HIGH/CRITICAL`), and per-signal breakdown |
 | **Data Analytics & BI** | **15%** | Interactive BI Dashboard (`DashboardView.tsx`) tracking volumes, status distribution, risk mix, SLA exposure, overdue obligations, avg turnaround time, and stage bottlenecks |
 
 ---
@@ -72,7 +72,7 @@ npm run dev:web
 
 ## Optional LLM Configuration
 
-Copy `apps/api/.env.example` to `apps/api/.env` to plug in a live LLM:
+Copy `apps/backend/.env.example` to `apps/backend/.env` to plug in a live LLM:
 - `LLM_PROVIDER=gemini` | `openai` | `databricks` | `fallback`
 - `LLM_API_KEY=<your-key>`
 - `LLM_MODEL=<model-name>`
@@ -96,7 +96,7 @@ Even with an LLM enabled, **the AI only proposes** structured fields and next st
 ```text
 AI-Hackathon/
 ├── apps/
-│   ├── api/                    # NestJS API (port 3001)
+│   ├── backend/                # NestJS API (port 3001)
 │   │   ├── data/raw/           # Synthetic Bronze JSON datasets
 │   │   └── src/
 │   │       ├── ai/             # Guardrail + policy RAG + optional LLM

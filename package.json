@@ -1,0 +1,15 @@
+{
+  "name": "gridoblige-utilities-hackathon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "APP-009: Contract Obligation Tracking Application - Utilities Edition (NestJS + React + SQLite)",
+  "scripts": {
+    "install:api": "npm --prefix apps/backend install",
+    "install:web": "npm --prefix apps/web install",
+    "etl": "npm --prefix apps/backend run etl",
+    "build:api": "npm --prefix apps/backend run build",
+    "build:web": "npm --prefix apps/web run build",
+    "dev:api": "npm --prefix apps/backend run start:dev",
+    "dev:web": "npm --prefix apps/web run dev"
+  }
+}

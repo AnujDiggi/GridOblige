@@ -1,0 +1,14 @@
+# Environment & secrets
+.env
+*.env.local
+apps/backend/.env
+
+# Local databases & dependencies
+node_modules/
+dist/
+apps/backend/data/*.db
+apps/backend/data/*.db-wal
+apps/backend/data/*.db-shm
+
+# Local Databricks CSVs & migration scripts (shared separately)
+databricks/
