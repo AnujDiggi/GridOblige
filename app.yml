@@ -1,3 +1,25 @@
 command:
   - npm
   - start
+
+env:
+  - name: PORT
+    value: "8000"
+  - name: DATA_SOURCE
+    value: "databricks"
+  - name: DATABRICKS_HOST
+    value: "https://dbc-af928f2d-56c2.cloud.databricks.com"
+  - name: DATABRICKS_WAREHOUSE_ID
+    value: "e71d1540a3820be2"
+  - name: DATABRICKS_CATALOG
+    value: "grid_oblige"
+  - name: DATABRICKS_SCHEMA
+    value: "utilityflow"
+  - name: DATABRICKS_AUTH_MODE
+    value: "obo"
+  - name: LLM_PROVIDER
+    value: "databricks"
+  - name: LLM_MODEL
+    value: "system.ai.claude-haiku-5-5"
+  - name: LLM_ENDPOINT
+    value: "https://dbc-af928f2d-56c2.cloud.databricks.com/ai-gateway/mlflow/v1/chat/completions"
