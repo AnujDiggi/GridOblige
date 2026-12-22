@@ -9,10 +9,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@reduxjs/toolkit": "^2.16.0",
     "gridoblige-utilities-hackathon": "file:../..",
     "lucide-react": "^0.469.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-redux": "^9.3.2",
     "recharts": "^2.15.0"
   },
   "devDependencies": {

@@ -245,6 +245,7 @@ export const CasesListView: React.FC<{
                     </button>
                   </th>
                   <th className="py-3 px-3">Owner</th>
+                  <th className="py-3 px-3">Requested By</th>
                   <th className="py-3 px-3">
                     <button
                       onClick={() => toggleSort('dueDate')}
@@ -296,6 +297,9 @@ export const CasesListView: React.FC<{
                         {c.ownerName || 'Unassigned'}
                       </div>
                       <div className="text-slate-400">{c.ownerTeam}</div>
+                    </td>
+                    <td className="py-3 px-3 whitespace-nowrap text-xs text-slate-700 font-medium">
+                      {c.createdBy || '—'}
                     </td>
                     <td className="py-3 px-3 whitespace-nowrap text-xs">
                       <div

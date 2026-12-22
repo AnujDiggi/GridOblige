@@ -1,1 +1,38 @@
-[]
+[
+	{
+		"owner_id": "OWN-DEMO-01",
+		"name": "Avery Brooks",
+		"team": "Substation Operations",
+		"specialty": "Maintenance",
+		"region": "North Grid",
+		"email": "avery.brooks@example.invalid",
+		"active_load": 2
+	},
+	{
+		"owner_id": "OWN-DEMO-02",
+		"name": "Morgan Chen",
+		"team": "Regulatory Compliance",
+		"specialty": "Regulatory",
+		"region": "West Metro",
+		"email": "morgan.chen@example.invalid",
+		"active_load": 3
+	},
+	{
+		"owner_id": "OWN-DEMO-03",
+		"name": "Taylor Rivera",
+		"team": "OT Cyber Defense",
+		"specialty": "Cybersecurity",
+		"region": "East Coastal",
+		"email": "taylor.rivera@example.invalid",
+		"active_load": 1
+	},
+	{
+		"owner_id": "OWN-DEMO-04",
+		"name": "Casey Morgan",
+		"team": "Commercial Operations",
+		"specialty": "Billing",
+		"region": "South Valley",
+		"email": "casey.morgan@example.invalid",
+		"active_load": 2
+	}
+]

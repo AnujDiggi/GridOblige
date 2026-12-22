@@ -1,5 +1,5 @@
 import React from 'react';
-import { Menu, Moon, RefreshCw, Sun, UserRound } from 'lucide-react';
+import { LogOut, Menu, Moon, RefreshCw, Sun, UserRound } from 'lucide-react';
 import { ActiveUser, DEMO_USERS, LoginIdentity } from '../../types';
 
 export const Topbar: React.FC<{
@@ -12,6 +12,7 @@ export const Topbar: React.FC<{
   onRoleChange: (role: string) => void;
   onToggleTheme: () => void;
   onRefresh: () => void;
+  onLogout?: () => void;
 }> = ({
   title,
   user,
@@ -22,6 +23,7 @@ export const Topbar: React.FC<{
   onRoleChange,
   onToggleTheme,
   onRefresh,
+  onLogout,
 }) => (
   <header className="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5 shrink-0 z-20">
     <div className="flex items-center gap-3 min-w-0">
@@ -36,19 +38,11 @@ export const Topbar: React.FC<{
     </div>
 
     <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-between sm:justify-end">
-      <div className="flex items-center gap-2 bg-slate-100 px-2.5 py-1.5 rounded-lg border border-slate-200 flex-1 sm:flex-initial min-w-0">
+      <div className="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 flex-1 sm:flex-initial min-w-0">
         <span className="text-[11px] font-semibold text-slate-500 shrink-0">Role:</span>
-        <select
-          value={user.role}
-          onChange={(e) => onRoleChange(e.target.value)}
-          className="text-xs font-semibold bg-transparent text-slate-900 focus:outline-none truncate w-full sm:w-auto"
-        >
-          {DEMO_USERS.map((u) => (
-            <option key={u.role} value={u.role}>
-              {u.label} ({u.role})
-            </option>
-          ))}
-        </select>
+        <span className="text-xs font-semibold text-slate-900 truncate">
+          {user.label} ({user.role})
+        </span>
       </div>
       <div
         className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 min-w-0 max-w-[190px] sm:max-w-[250px]"
@@ -83,6 +77,17 @@ export const Topbar: React.FC<{
       >
         <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
       </button>
+      {onLogout && (
+        <button
+          onClick={onLogout}
+          className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg border border-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-600 text-xs font-semibold transition shrink-0"
+          title="Logout"
+          aria-label="Logout"
+        >
+          <LogOut className="w-4 h-4" />
+          <span className="hidden sm:inline">Logout</span>
+        </button>
+      )}
     </div>
   </header>
 );

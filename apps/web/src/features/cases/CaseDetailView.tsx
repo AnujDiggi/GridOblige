@@ -370,13 +370,13 @@ export const CaseDetailView: React.FC<{
                     : 'Read-only access: only APPROVER can approve'
                 }
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition ${
-                  canApproveOrReject
-                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                    : 'bg-slate-200 text-slate-400 cursor-not-allowed opacity-60'
+                  busy || !canApproveOrReject
+                    ? 'bg-emerald-600/60 text-white cursor-not-allowed opacity-70'
+                    : 'bg-emerald-600 hover:bg-emerald-700 text-white'
                 }`}
               >
-                <CheckCircle2 className="w-4 h-4" />
-                Approve & Assign
+                <CheckCircle2 className={`w-4 h-4 ${busy ? 'animate-spin' : ''}`} />
+                {busy ? 'Processing...' : 'Approve & Assign'}
               </button>
               <button
                 disabled={busy || !canApproveOrReject}
@@ -387,13 +387,13 @@ export const CaseDetailView: React.FC<{
                     : 'Read-only access: only APPROVER can reject'
                 }
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition ${
-                  canApproveOrReject
-                    ? 'bg-red-600 hover:bg-red-700 text-white'
-                    : 'bg-slate-200 text-slate-400 cursor-not-allowed opacity-60'
+                  busy || !canApproveOrReject
+                    ? 'bg-red-600/60 text-white cursor-not-allowed opacity-70'
+                    : 'bg-red-600 hover:bg-red-700 text-white'
                 }`}
               >
-                <XCircle className="w-4 h-4" />
-                Reject
+                <XCircle className={`w-4 h-4 ${busy ? 'animate-spin' : ''}`} />
+                {busy ? 'Processing...' : 'Reject'}
               </button>
               {!canApproveOrReject && (
                 <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
@@ -411,24 +411,26 @@ export const CaseDetailView: React.FC<{
                 onClick={() => handleTransition('IN_PROGRESS')}
                 title={canStart ? 'Move to In Progress' : 'Only APPROVER can transition status'}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition ${
-                  canStart
-                    ? 'bg-indigo-600 hover:bg-indigo-700 text-white'
-                    : 'bg-slate-200 text-slate-400 cursor-not-allowed opacity-60'
+                  busy || !canStart
+                    ? 'bg-indigo-600/60 text-white cursor-not-allowed opacity-70'
+                    : 'bg-indigo-600 hover:bg-indigo-700 text-white'
                 }`}
               >
-                <Play className="w-4 h-4" /> Move to In Progress
+                <Play className={`w-4 h-4 ${busy ? 'animate-spin' : ''}`} />
+                {busy ? 'Processing...' : 'Move to In Progress'}
               </button>
               <button
                 disabled={busy || !canComplete}
                 onClick={() => handleTransition('COMPLETED')}
                 title={canComplete ? 'Verify evidence and complete' : 'Only APPROVER can complete'}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition ${
-                  canComplete
-                    ? 'bg-brand-600 hover:bg-brand-700 text-white'
-                    : 'bg-slate-200 text-slate-400 cursor-not-allowed opacity-60'
+                  busy || !canComplete
+                    ? 'bg-brand-600/60 text-white cursor-not-allowed opacity-70'
+                    : 'bg-brand-600 hover:bg-brand-700 text-white'
                 }`}
               >
-                <Flag className="w-4 h-4" /> Verify Evidence & Complete
+                <Flag className={`w-4 h-4 ${busy ? 'animate-spin' : ''}`} />
+                {busy ? 'Processing...' : 'Verify Evidence & Complete'}
               </button>
             </>
           )}
@@ -439,12 +441,13 @@ export const CaseDetailView: React.FC<{
               onClick={() => handleTransition('COMPLETED')}
               title={canComplete ? 'Verify evidence and complete' : 'Only APPROVER can complete'}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition ${
-                canComplete
-                  ? 'bg-brand-600 hover:bg-brand-700 text-white'
-                  : 'bg-slate-200 text-slate-400 cursor-not-allowed opacity-60'
+                busy || !canComplete
+                  ? 'bg-brand-600/60 text-white cursor-not-allowed opacity-70'
+                  : 'bg-brand-600 hover:bg-brand-700 text-white'
               }`}
             >
-              <Flag className="w-4 h-4" /> Verify Evidence & Complete
+              <Flag className={`w-4 h-4 ${busy ? 'animate-spin' : ''}`} />
+              {busy ? 'Processing...' : 'Verify Evidence & Complete'}
             </button>
           )}
 

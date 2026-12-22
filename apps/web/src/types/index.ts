@@ -149,6 +149,8 @@ export interface OwnerRef {
   specialty: string;
   region: string;
   email: string;
+  role?: string;
+  role_display_name?: string;
   active_load: number;
   open_cases?: number;
 }

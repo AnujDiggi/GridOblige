@@ -1,1 +1,42 @@
-[]
+[
+	{
+		"policy_id": "POL-DEMO-REG",
+		"category": "Regulatory",
+		"title": "Regulatory Filing Control",
+		"approved_guidance": "Assign a compliance owner, verify supporting evidence, and obtain manager approval before external filing.",
+		"default_sla_days": 7,
+		"keywords": ["nerc", "ferc", "puc", "filing", "attestation", "regulatory", "audit"]
+	},
+	{
+		"policy_id": "POL-DEMO-SAF",
+		"category": "Safety",
+		"title": "Field Safety Verification",
+		"approved_guidance": "Complete the approved safety inspection and attach EHS sign-off and verification evidence before closure.",
+		"default_sla_days": 5,
+		"keywords": ["safety", "ehs", "vegetation", "arc-flash", "inspection", "storm"]
+	},
+	{
+		"policy_id": "POL-DEMO-MNT",
+		"category": "Maintenance",
+		"title": "Substation Maintenance Standard",
+		"approved_guidance": "Schedule maintenance against the approved work window and retain laboratory results and work-order identifiers.",
+		"default_sla_days": 14,
+		"keywords": ["substation", "transformer", "dga", "maintenance", "relay", "testing", "work order"]
+	},
+	{
+		"policy_id": "POL-DEMO-CYB",
+		"category": "Cybersecurity",
+		"title": "OT Security Remediation Policy",
+		"approved_guidance": "Route critical OT findings to Cyber Defense and retain patch verification and vulnerability evidence.",
+		"default_sla_days": 3,
+		"keywords": ["scada", "cyber", "patch", "vulnerability", "firewall", "ot"]
+	},
+	{
+		"policy_id": "POL-DEMO-BIL",
+		"category": "Billing",
+		"title": "Metering and Credit Reconciliation",
+		"approved_guidance": "Validate service credits against metering records and retain the reconciliation and approval evidence.",
+		"default_sla_days": 21,
+		"keywords": ["billing", "invoice", "credit", "rebate", "tariff", "meter", "reconciliation"]
+	}
+]

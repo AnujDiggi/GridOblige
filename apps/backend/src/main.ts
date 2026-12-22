@@ -35,7 +35,7 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('docs', app, document);
 
-  const port = Number(process.env.PORT || 3001);
+  const port = Number(process.env.PORT || 8000);
   await app.listen(port);
   console.log(`GridOblige NestJS API running on http://localhost:${port}`);
   console.log(`Swagger OpenAPI docs available at http://localhost:${port}/docs`);

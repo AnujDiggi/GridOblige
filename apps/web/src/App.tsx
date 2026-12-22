@@ -24,11 +24,12 @@ import { CasesListView } from './features/cases/CasesListView';
 import { CaseDetailView } from './features/cases/CaseDetailView';
 import { IntakeView } from './features/cases/IntakeView';
 import { AuditLogView } from './features/audit/AuditLogView';
+import { LoginView } from './features/auth/LoginView';
 
 type Tab = 'dashboard' | 'queue' | 'intake' | 'audit' | 'detail';
 
 export default function App() {
-  const [user, setUser] = useState<ActiveUser>(DEMO_USERS[0]);
+  const [user, setUser] = useState<ActiveUser | null>(null);
   const [loginIdentity, setLoginIdentity] = useState<LoginIdentity>({ name: null, email: null });
   const [tab, setTab] = useState<Tab>('dashboard');
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
@@ -82,6 +83,7 @@ export default function App() {
   }, []);
 
   const loadAll = useCallback(async () => {
+    if (!user) return;
     setLoading(true);
     setApiError(null);
     try {
@@ -106,7 +108,7 @@ export default function App() {
       setAuditEvents(aEvents);
     } catch (err: any) {
       setApiError(
-        err.message || 'Cannot reach NestJS API on http://localhost:3001. Ensure API is running.',
+        err.message || 'Cannot reach NestJS API on http://localhost:8000. Ensure API is running.',
       );
     } finally {
       setLoading(false);
@@ -181,7 +183,7 @@ export default function App() {
     { id: 'audit', label: 'Audit Trail', icon: History, roles: ['APPROVER', 'REQUESTER', 'AUDITOR'] },
   ];
 
-  const visibleNavItems = navConfig.filter((item) => item.roles.includes(user.role));
+  const visibleNavItems = user ? navConfig.filter((item) => item.roles.includes(user.role)) : [];
 
   const pageTitles: Record<Tab, string> = {
     dashboard: 'Operational BI Dashboard',
@@ -190,6 +192,17 @@ export default function App() {
     audit: 'Audit Trail & Governance',
     detail: `Case Detail • ${selectedCase?.caseId || ''}`,
   };
+
+  if (!user) {
+    return (
+      <LoginView
+        onSelectUser={(selected) => {
+          setUser(selected);
+          setTab('dashboard');
+        }}
+      />
+    );
+  }
 
   return (
     <div className="h-screen overflow-hidden flex app-shell transition-colors duration-200">
@@ -215,6 +228,10 @@ export default function App() {
           onRefresh={() => {
             loadAll();
             pushToast('Refreshing live data from Databricks...', 'info');
+          }}
+          onLogout={() => {
+            setUser(null);
+            setSelectedCase(null);
           }}
         />
 

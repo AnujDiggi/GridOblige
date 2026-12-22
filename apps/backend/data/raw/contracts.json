@@ -1,1 +1,50 @@
-[]
+[
+	{
+		"contract_id": "CTR-DEMO-101",
+		"vendor_name": "Northline Grid Services (Synthetic)",
+		"contract_title": "North Grid Transformer Maintenance",
+		"region": "North Grid",
+		"asset_tier": "Tier-1 Critical",
+		"sla_penalty_usd": 75000,
+		"historical_breaches": 2,
+		"start_date": "2026-01-01",
+		"end_date": "2028-12-31",
+		"source_system": "SYNTHETIC-DEMO"
+	},
+	{
+		"contract_id": "CTR-DEMO-102",
+		"vendor_name": "Clearpath Compliance (Synthetic)",
+		"contract_title": "West Metro NERC Audit Support",
+		"region": "West Metro",
+		"asset_tier": "Tier-2 Standard",
+		"sla_penalty_usd": 120000,
+		"historical_breaches": 1,
+		"start_date": "2026-02-01",
+		"end_date": "2028-01-31",
+		"source_system": "SYNTHETIC-DEMO"
+	},
+	{
+		"contract_id": "CTR-DEMO-103",
+		"vendor_name": "Signal Ridge OT Security (Synthetic)",
+		"contract_title": "SCADA Security Monitoring",
+		"region": "East Coastal",
+		"asset_tier": "Tier-1 Critical",
+		"sla_penalty_usd": 150000,
+		"historical_breaches": 0,
+		"start_date": "2026-03-01",
+		"end_date": "2029-02-28",
+		"source_system": "SYNTHETIC-DEMO"
+	},
+	{
+		"contract_id": "CTR-DEMO-104",
+		"vendor_name": "MeterSpring Operations (Synthetic)",
+		"contract_title": "South Valley Smart Meter Billing SLA",
+		"region": "South Valley",
+		"asset_tier": "Tier-2 Standard",
+		"sla_penalty_usd": 30000,
+		"historical_breaches": 0,
+		"start_date": "2026-04-01",
+		"end_date": "2028-03-31",
+		"source_system": "SYNTHETIC-DEMO"
+	}
+]
