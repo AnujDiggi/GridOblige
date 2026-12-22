@@ -1,0 +1,40 @@
+name: Deploy to Databricks Apps
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies & build
+        run: |
+          npm install
+          npm run install:api
+          npm run install:web
+          npm run build
+
+      - name: Setup Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Sync app to Databricks Workspace
+        run: |
+          databricks sync . "${{ secrets.DATABRICKS_WORKSPACE_PATH }}" --full
+
+      - name: Deploy Databricks App
+        run: |
+          databricks apps deploy "${{ secrets.DATABRICKS_APP_NAME }}" --source-code-path "${{ secrets.DATABRICKS_WORKSPACE_PATH }}"
