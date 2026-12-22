@@ -4,7 +4,7 @@
   "private": true,
   "description": "APP-009: Contract Obligation Tracking Application - Utilities Edition (NestJS + React + SQLite)",
   "scripts": {
-    "build": "npm run build:web && npm run build:api",
+    "build": "npm run install:web && npm run build:web && npm run install:api && npm run build:api",
     "start": "node apps/backend/dist/main.js",
     "install:api": "npm --prefix apps/backend install",
     "install:web": "npm --prefix apps/web install",
